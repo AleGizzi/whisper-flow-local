@@ -1,0 +1,14 @@
+[Unit]
+Description=Whisper Flow Local daemon
+Documentation=https://github.com/yourusername/whisper-flow-local
+After=network.target
+PartOf=default.target
+
+[Service]
+Type=simple
+ExecStart=%h/whisper-flow-local/.venv/bin/flow start
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
